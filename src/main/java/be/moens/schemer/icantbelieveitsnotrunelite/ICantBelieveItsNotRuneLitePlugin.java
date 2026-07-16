@@ -17,7 +17,7 @@ import lombok.Getter;
 
 @PluginDescriptor(
     name = "I Can't Believe It's Not RuneLite!",
-    version = "1.0.0",
+    version = "1.0.1",
     description =
         "Collection of various options available in RuneLite, missing from the native client.",
     tags = {"tette", "runelite", "twilite"},
@@ -44,6 +44,7 @@ public class ICantBelieveItsNotRuneLitePlugin extends Plugin {
         && event.keyCode() == java.awt.event.KeyEvent.VK_F
         && Bank.showing()) {
       // open search box in bank
+      event.consume();
       Interfaces.component(InterfaceId.Bankmain.SEARCH)
           .ifPresent(component -> component.interact("Search"));
     } else if (getConfig().isChatDeleteLastWord()
@@ -51,6 +52,7 @@ public class ICantBelieveItsNotRuneLitePlugin extends Plugin {
         && event.controlDown()
         && event.keyCode() == java.awt.event.KeyEvent.VK_BACK_SPACE) {
       // delete the last word in the chatbox
+      event.consume();
       int inputType = (int) Game.varc(BaseVarType.INTEGER, VarcId.MESLAYERMODE);
 
       String input =
